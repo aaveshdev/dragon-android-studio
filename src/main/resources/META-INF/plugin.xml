@@ -1,0 +1,94 @@
+<idea-plugin>
+    <id>org.dragonlang.studio</id>
+    <name>Dragon</name>
+    <vendor url="https://github.com/aaveshdev">aaveshdev</vendor>
+    <description><![CDATA[
+    <p>Write Dragon apps and programs: completion, compiler errors, hot reload and a live preview.</p>
+    <ul>
+      <li>Colours, formatting, completion and go to declaration for .dgn files</li>
+      <li>Compiler errors in the editor, with fixes for wrong arguments</li>
+      <li>Run on Android, Windows, Linux or in the browser, or run a single file</li>
+      <li>Hot reload, live preview and an inspector for the screen of your app</li>
+    </ul>
+    <p>Needs Dragon from <a href="https://dragon-lang.org">dragon-lang.org</a>.</p>
+    ]]></description>
+    <change-notes><![CDATA[
+    <p>0.1.0, the first release, for Dragon 1.0.9</p>
+    <ul>
+      <li>Colours, formatting, completion and go to declaration, including optional types</li>
+      <li>Compiler errors in the editor for apps and single files</li>
+      <li>Run on Android, Windows, Linux or in the browser</li>
+      <li>Hot reload, live preview and an inspector</li>
+    </ul>
+    ]]></change-notes>
+    <depends>com.intellij.modules.platform</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <fileType name="Dragon" implementationClass="org.dragonlang.studio.DragonFileType" fieldName="INSTANCE"
+                  language="Dragon" extensions="dgn"/>
+        <lang.parserDefinition language="Dragon" implementationClass="org.dragonlang.studio.DragonParserDefinition"/>
+        <lang.syntaxHighlighterFactory language="Dragon" implementationClass="org.dragonlang.studio.DragonHighlighterFactory"/>
+        <lang.braceMatcher language="Dragon" implementationClass="org.dragonlang.studio.DragonBraceMatcher"/>
+        <lang.commenter language="Dragon" implementationClass="org.dragonlang.studio.DragonCommenter"/>
+        <completion.contributor language="Dragon" implementationClass="org.dragonlang.studio.DragonCompletion"/>
+        <editorNotificationProvider implementation="org.dragonlang.studio.PackageBar"/>
+        <typedHandler implementation="org.dragonlang.studio.ImportPopup"/>
+        <completion.confidence language="Dragon" implementationClass="org.dragonlang.studio.ImportPopup$InImports" order="first"/>
+        <gotoDeclarationHandler implementation="org.dragonlang.studio.DragonGoto"/>
+        <externalAnnotator language="Dragon" implementationClass="org.dragonlang.studio.DragonAnnotator"/>
+        <annotator language="Dragon" implementationClass="org.dragonlang.studio.DragonChecks"/>
+        <formattingService implementation="org.dragonlang.studio.DragonFormatting"/>
+        <toolWindow id="Dragon Inspector" anchor="right" icon="/icons/inspector.svg"
+                    factoryClass="org.dragonlang.studio.InspectorWindow"/>
+        <toolWindow id="Dragon Preview" anchor="right" icon="/icons/preview.svg"
+                    factoryClass="org.dragonlang.studio.PreviewWindow"/>
+        <problemFileHighlightFilter implementation="org.dragonlang.studio.ProblemFiles"/>
+        <projectService serviceImplementation="org.dragonlang.studio.ProjectErrors"/>
+        <postStartupActivity implementation="org.dragonlang.studio.ProjectOpened"/>
+        <iconProvider implementation="org.dragonlang.studio.DragonFolderIcon" order="first"/>
+        <notificationGroup id="Dragon" displayType="BALLOON"/>
+        <applicationConfigurable parentId="tools" displayName="Dragon" id="org.dragonlang.studio.settings"
+                                 instance="org.dragonlang.studio.DragonSettings"/>
+    </extensions>
+
+    <applicationListeners>
+        <listener class="org.dragonlang.studio.ReloadOnSave" topic="com.intellij.openapi.actionSystem.ex.AnActionListener"/>
+    </applicationListeners>
+
+    <actions>
+        <group id="Dragon.Menu" text="Dragon" popup="true" icon="/icons/dragon.svg">
+            <add-to-group group-id="ToolsMenu" anchor="first"/>
+            <action id="Dragon.New" class="org.dragonlang.studio.DragonActions$NewProject" text="New Dragon Project..." icon="/icons/dragon.svg">
+                <add-to-group group-id="WelcomeScreen.QuickStart"/>
+            </action>
+            <separator/>
+            <action id="Dragon.Run" class="org.dragonlang.studio.DragonActions$Run" text="Run on Selected Device" icon="AllIcons.Actions.Execute"/>
+            <action id="Dragon.HotReload" class="org.dragonlang.studio.DragonActions$HotReload" text="Hot Reload" icon="AllIcons.Actions.Lightning">
+                <keyboard-shortcut keymap="$default" first-keystroke="control BACK_SLASH"/>
+            </action>
+            <action id="Dragon.HotRestart" class="org.dragonlang.studio.DragonActions$HotRestart" text="Hot Restart" icon="AllIcons.Actions.Restart">
+                <keyboard-shortcut keymap="$default" first-keystroke="control shift BACK_SLASH"/>
+            </action>
+            <action id="Dragon.RunWindows" class="org.dragonlang.studio.DragonActions$RunWindows" text="Run on Windows"/>
+            <action id="Dragon.RunLinux" class="org.dragonlang.studio.DragonActions$RunLinux" text="Run on Linux"/>
+            <action id="Dragon.RunFile" class="org.dragonlang.studio.DragonActions$RunFile" text="Run This File" icon="AllIcons.Actions.Execute">
+                <add-to-group group-id="EditorPopupMenu" anchor="last"/>
+                <add-to-group group-id="ProjectViewPopupMenu" anchor="last"/>
+            </action>
+            <action id="Dragon.Preview" class="org.dragonlang.studio.DragonActions$Preview" text="Browser Preview" icon="AllIcons.Actions.Preview"/>
+            <separator/>
+            <action id="Dragon.Release" class="org.dragonlang.studio.DragonActions$Release" text="Build Android Release (APK and AAB)"/>
+            <action id="Dragon.Keystore" class="org.dragonlang.studio.DragonActions$Keystore" text="Create Signing Key"/>
+            <action id="Dragon.Add" class="org.dragonlang.studio.DragonActions$AddPackage" text="Add Package..."/>
+            <action id="Dragon.Logcat" class="org.dragonlang.studio.DragonActions$Logcat" text="Show Android App Output"/>
+        </group>
+        <group id="Dragon.Toolbar">
+            <add-to-group group-id="MainToolbarRight" anchor="first"/>
+            <action id="Dragon.Device" class="org.dragonlang.studio.DevicePicker" text="Device"/>
+            <reference ref="Dragon.Run"/>
+            <reference ref="Dragon.HotReload"/>
+            <reference ref="Dragon.HotRestart"/>
+            <reference ref="Dragon.Preview"/>
+        </group>
+    </actions>
+</idea-plugin>

@@ -1,0 +1,334 @@
+# What the language and its modules offer, for completion.
+# A name, its parameters in parentheses when it is a function, two spaces, and what it does.
+
+[types]
+int  Whole number with 64 bits
+float  Decimal number
+str  Text
+bool  True or False
+list  List, also list[int], list[float] or list[Ball]
+map  Values looked up by name
+number  Any number
+
+[functions]
+showln(values...)  Prints the values and starts a new line
+show(values...)  Prints the values and stays on the line
+readln(question)  Asks for a line of text
+int(value)  Whole number, or null
+float(value)  Decimal number
+str(value)  Text
+parse_int(text)  Whole number, or null
+parse_float(text)  Decimal number, or null
+len(value)  Number of characters, items or pairs
+typeof(value)  Name of the kind of value
+format(template, values...)  Text with {} filled in, such as {:.2f}
+range(from, to, step)  List of numbers, without the last one
+min(values...)  Smallest number
+max(values...)  Largest number
+abs(x)  Without the minus sign
+sqrt(x)  Square root
+pow(x, power)  x to the power
+floor(x)  Rounded down
+ceil(x)  Rounded up
+floor_int(x)  Rounded down to a whole number
+round_int(x)  Rounded to a whole number
+chr(number)  The character with this number
+ord(letter)  The number of a character
+bytes(value)  List of bytes from text, a list or a size
+regex(pattern)  A pattern to search text with
+fill_list(count, value)  List of copies of a value
+hashmap()  Empty map
+sleep(seconds)  Waits
+exit(status)  Ends the program
+gc()  Clears unused memory now
+class_name(object)  Name of the object's class
+has_attr(object, name)  Whether the object has this field
+set_attr(object, name, value)  Sets a field by name
+argv  Words after the file name
+PI  3.14159...
+E  2.71828...
+
+[text]
+upper()  In capitals
+lower()  In small letters
+trim()  Without spaces at the ends
+split(separator)  Cut into a list
+replace(old, new)  Every match replaced
+contains(part)  Whether it is in there
+starts_with(part)  Checks the beginning
+ends_with(part)  Checks the end
+index_of(part)  Position of the first match, or -1
+substring(from, to)  A piece, without position `to`
+
+[list]
+push(item)  Adds at the end
+pop()  Removes and returns the last item
+insert(position, item)  Adds at a position
+remove_at(position)  Removes and returns an item
+sort()  Sorts the list itself
+sort_by(key)  Sorts the list by what the function gives
+reverse()  Turns the order of the list around
+clear()  Removes everything
+map(change)  New list with every item changed
+filter(keep)  New list of the items to keep
+reduce(combine, start)  One value from all items
+find(test)  First match, or null
+any(test)  Whether one matches
+all(test)  Whether all match
+contains(item)  Whether it is in there
+index_of(item)  Its position
+first()  First item, or null
+last()  Last item, or null
+slice(from, to)  A part, without position `to`
+join(separator)  Text
+sum()  Total
+unique()  Without repeats
+flat()  Inner lists opened by one level
+zip(other)  Pairs from two lists
+
+[map]
+get(key, other)  The value, or `other`
+set(key, value)  Stores a value
+contains(key)  Whether the key is there
+remove(key)  Removes a pair
+keys()  List of keys
+values()  List of values
+clear()  Removes everything
+
+[module math]
+PI  3.14159...
+sqrt(x)  Square root
+cbrt(x)  Cube root
+pow(x, power)  x to the power
+exp(x)  e to the power x
+log(x)  Natural logarithm
+log2(x)  Logarithm to base 2
+log10(x)  Logarithm to base 10
+abs(x)  Without the minus sign
+sign(x)  -1, 0 or 1
+floor(x)  Rounded down
+ceil(x)  Rounded up
+round(x)  Rounded
+trunc(x)  Without decimals
+min(values...)  Smallest number
+max(values...)  Largest number
+clamp(x, low, high)  Kept between two limits
+hypot(x, y)  Long side of a right-angled triangle
+random()  Decimal from 0 up to 1
+range(from, to, step)  List of numbers
+sin(x)  Sine, x in radians
+cos(x)  Cosine, x in radians
+tan(x)  Tangent, x in radians
+asin(x)  Inverse sine
+acos(x)  Inverse cosine
+atan(x)  Inverse tangent
+atan2(y, x)  Angle of a point
+sinh(x)  Hyperbolic sine
+cosh(x)  Hyperbolic cosine
+tanh(x)  Hyperbolic tangent
+radians(degrees)  From degrees
+degrees(radians)  To degrees
+
+[module file]
+read_all(path)  Text of a file, or null
+read_bytes(path)  Bytes of a file, or null
+write(path, text)  Writes a file
+write_bytes(path, data)  Writes bytes
+append(path, text)  Adds to the end of a file
+exists(path)  Whether it is there
+is_dir(path)  Whether it is a folder
+size(path)  Size in bytes, or -1
+rename(from, to)  Renames or moves
+delete(path)  Deletes a file
+mkdir(path)  Makes one folder
+rmdir(path)  Deletes a folder and everything in it
+
+[module os]
+name()  windows, linux, macos, android, ios or wasm
+arch()  The processor
+family()  unix or windows
+cwd()  The current folder
+chdir(path)  Changes the current folder
+listdir(path)  Names in a folder
+getenv(name)  Environment variable, or null
+setenv(name, value)  Sets an environment variable
+system(command)  Runs a command and returns its status
+
+[module path]
+join(parts...)  One path from several parts
+basename(path)  File name
+dirname(path)  Folder
+extname(path)  Ending, with its dot
+is_absolute(path)  Whether it starts at the root
+resolve(path)  Full path
+
+[module time]
+now()  Seconds since 1970
+unix()  Seconds since 1970
+date_now()  Map with year, month, day, hour, minute, second and str
+sleep_ms(milliseconds)  Waits
+
+[module json]
+encode(value)  JSON text
+decode(text)  Value from JSON text
+
+[module base64]
+encode(data)  Base64 text
+decode(text)  What was encoded
+
+[module uuid]
+v4()  Random id
+
+[module net]
+http_get(url, headers)  Promise of a map with status and body
+http_post(url, body, headers)  Promise of a map with status and body
+http_put(url, body, headers)  Promise of a map with status and body
+http_delete(url, headers)  Promise of a map with status and body
+request(method, url, headers, body, timeout)  Waits for the reply
+start_http_server(port, handler)  Calls handler(req, res) for every request
+socket_connect(address)  Promise of a connection
+socket_send(socket, text)  Sends text
+socket_read(socket)  Promise of one line
+socket_close(socket)  Closes the connection
+socket_server(port, handler)  Calls handler(socket) for every visitor
+ws_connect(url, headers)  Opens a WebSocket
+ws_send(socket, text)  Sends a message
+ws_recv(socket)  Next message
+ws_close(socket)  Closes it
+
+[module thread]
+spawn(function, arguments)  Starts a thread, await gives its result
+pmap(function, items, threads)  Results for all items, worked out on all cores
+cpus()  Number of cores
+channel(size)  Passes messages between threads
+send(channel, value)  Puts a message in
+recv(channel)  Waits for a message
+try_recv(channel)  A message, or null
+close(channel)  No more messages
+atomic(value)  A number that threads can share
+atomic_get(number)  Its value
+atomic_set(number, value)  Sets it
+atomic_add(number, value)  Adds to it
+shared()  A map that threads can share
+shared_get(map, key)  Reads from it
+shared_set(map, key, value)  Writes to it
+shared_add(map, key, value)  Adds to a number in it
+shared_keys(map)  Its keys
+shared_delete(map, key)  Removes a key
+
+[module sqlite]
+open(path)  Opens a database
+exec(db, sql, values)  Runs a command
+query(db, sql, values)  List of rows, each one a map
+last_id(db)  Id of the row added last
+changes(db)  Number of rows changed
+close(db)  Closes it
+version()  Version of SQLite
+
+[module crypto]
+sha256(data)  Hash as hex text
+sha512(data)  Hash as hex text
+md5(data)  Old hash, not for security
+hmac_sha256(message, key)  Signature as hex text
+pbkdf2(password, salt, rounds, length)  Key from a password
+aes_encrypt(data, key)  Encrypts with a 32-byte key
+aes_decrypt(data, key)  Bytes of the message
+random_bytes(count)  Bytes nobody can guess
+
+[module xml]
+parse(text)  Tree of maps
+find(node, tag)  First element with a tag
+find_all(node, tag)  All elements with a tag
+attr(node, name)  An attribute
+
+[module zip]
+list(path)  Names of the files inside
+exists(path, name)  Whether a file is inside
+info(path, name)  Map with size and compressed_size
+read_string(path, name)  A file as text
+read_bytes(path, name)  A file as bytes
+extract(path, name, target)  Saves a file
+
+[module pdf]
+create()  New document
+add_page(doc, width, height)  New page, sizes in points
+draw_text(page, text, x, y, options)  Text
+draw_line(page, x1, y1, x2, y2, width, r, g, b)  Line
+draw_rect(page, x, y, width, height, r, g, b, filled)  Rectangle
+draw_image(page, image, x, y, width, height)  Picture
+register_font(doc, font, name)  Makes a font available
+save(doc)  The file as bytes
+
+[module font]
+load(path)  Opens a font file
+measure(font, text, size)  Width of a text
+line_height(font, size)  Height of a line
+
+[module gpu]
+map(function, count, values...)  List of results for 0 to count - 1
+sum(function, count, values...)  Their total
+name()  The card in use, or null
+available()  Whether there is one
+
+[module js]
+get(name)  Value from the web page
+set(name, value)  Sets a value in the web page
+call(name, arguments...)  Calls a function of the web page
+
+[module ffi]
+loadlib(path)  Opens a C library
+def(library, name, result, arguments)  Describes a function
+call(library, name, arguments...)  Calls it
+symbol_addr(library, name)  Address of a symbol
+
+[module struct]
+def(name, fields)  Describes a C struct
+create(name)  A new one
+get(struct, field)  Reads a field
+set(struct, field, value)  Writes a field
+
+[module mem]
+alloc(size)  Memory filled with zeros
+addr(memory)  Its address
+read_byte(memory, offset)  One byte
+read_int(memory, offset)  32-bit number
+read_float(memory, offset)  32-bit decimal
+read_ptr(memory, offset)  An address
+read_string(address)  Text that ends with a zero
+write_byte(memory, offset, value)  One byte
+write_int(memory, offset, value)  32-bit number
+write_float(memory, offset, value)  32-bit decimal
+
+[module hw]
+millis()  Milliseconds since the start
+micros()  Microseconds since the start
+peek8(address)  Reads 8 bits
+peek16(address)  Reads 16 bits
+peek32(address)  Reads 32 bits
+peek64(address)  Reads 64 bits
+poke8(address, value)  Writes 8 bits
+poke16(address, value)  Writes 16 bits
+poke32(address, value)  Writes 32 bits
+poke64(address, value)  Writes 64 bits
+inb(port)  Reads a port
+outb(port, value)  Writes a port
+alloc(size)  Memory outside the garbage collector
+free(address)  Gives it back
+heap_used()  Memory in use
+heap_size()  Memory in total
+halt()  Stops the machine
+
+[module task]
+spawn(function, arguments)  Starts a task
+sleep(milliseconds)  Lets others run for a while
+wait(task)  Waits until it ends
+mutex()  A lock
+lock(mutex)  Takes the lock
+unlock(mutex)  Gives it back
+count()  Number of tasks
+
+[module blob]
+count()  Number of files in the image
+name(index)  Name of a file
+size(index)  Its size
+addr(index)  Its address
