@@ -53,6 +53,21 @@ What completion knows about the language is in `core/src/main/resources/dragon/l
 To publish a version, change `version` in `gradle.properties`, add it to `CHANGELOG.md` and to `change-notes` in `plugin.xml`,
 and push a tag such as `v0.1.0`. The workflow builds the plugin and makes a draft release.
 
+### JetBrains Marketplace
+
+Make the signing key once. Keep `private.pem` safe and never commit it.
+
+```bash
+openssl genrsa -traditional -out private.pem 4096
+openssl req -key private.pem -new -x509 -days 3650 -subj "/CN=Dragon" -out chain.crt
+```
+
+Then check and sign, and upload `build/distributions/dragon-android-studio-0.1.0-signed.zip`:
+
+```bash
+./gradlew test verifyPlugin signPlugin
+```
+
 ## License
 
 MIT. See [LICENSE](LICENSE). Created by Aavesh Jilani.

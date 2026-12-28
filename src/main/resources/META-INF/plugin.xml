@@ -1,7 +1,7 @@
 <idea-plugin>
     <id>org.dragonlang.studio</id>
     <name>Dragon</name>
-    <vendor url="https://github.com/aaveshdev">aaveshdev</vendor>
+    <vendor url="https://github.com/aaveshdev">Aavesh Jilani</vendor>
     <description><![CDATA[
     <p>Write Dragon apps and programs: completion, compiler errors, hot reload and a live preview.</p>
     <ul>

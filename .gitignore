@@ -5,3 +5,6 @@ build/
 .idea/
 *.iml
 local.properties
+# the key that signs releases
+*.pem
+*.crt
